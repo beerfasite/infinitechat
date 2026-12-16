@@ -1,0 +1,18 @@
+[project]  # 项目基本信息
+name = "infinitechat-user-service"  # 包名
+version = "0.1.0"  # 版本号
+description = "InfiniteChat user, contact and session service"  # 一句话描述
+requires-python = "==3.13.*"  # 要求的 Python 版本
+dependencies = [  # 运行时依赖
+    "infinitechat-foundation",  # 基础库
+]
+
+[build-system]  # 怎么把这个成员打成包
+requires = ["hatchling"]  # 构建时需要的工具
+build-backend = "hatchling.build"  # 打包后端
+
+[tool.hatch.build.targets.wheel]  # 打包时把哪个目录当成包
+packages = ["user_service"]  # 包目录
+
+[tool.uv.sources]  # 这些依赖从工作区里取
+infinitechat-foundation = { workspace = true }  # 基础库从工作区取
